@@ -1,0 +1,298 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Inventaire de vente — matériel de Seb</title><style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#14251e;background:#f4f4ef}*{box-sizing:border-box}body{margin:0}header{background:#18392c;color:white;padding:28px max(20px,calc((100vw - 1200px)/2)) 34px}h1{font-size:clamp(28px,4vw,42px);margin:0 0 7px}header p{margin:0;color:#dbe8dd;line-height:1.5}.wrap{max-width:1200px;margin:auto;padding:20px}.panel{background:white;border:1px solid #dfe5dd;border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 3px 15px #143b2410}.topgrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4e745d;font-weight:800}.panel h2{margin:4px 0 12px;font-size:21px}.muted{color:#5d6e65;font-size:14px;line-height:1.5}.choices{display:flex;flex-wrap:wrap;gap:8px}.choices label{cursor:pointer;border:1px solid #c9d6cb;border-radius:10px;padding:10px 12px;font-size:14px}.choices label:has(input:checked){background:#e2f1e4;border-color:#327949;color:#164e2d;font-weight:700}input[type=radio]{accent-color:#287343}.total{font-size:34px;font-weight:800;letter-spacing:-.03em}.stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.stat{min-width:100px}.stat b{display:block;font-size:18px}button{border:0;border-radius:10px;background:#1e6740;color:white;font:inherit;font-weight:700;padding:10px 14px;cursor:pointer}button.secondary{background:#edf4ee;color:#245437}button:hover{filter:brightness(.93)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:750px}th{text-align:left;color:#5a6c61;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:11px 9px;border-bottom:1px solid #dce5dc}td{padding:10px 9px;border-bottom:1px solid #ebefea;vertical-align:middle;font-size:14px}td.num{text-align:right;white-space:nowrap}tr:last-child td{border-bottom:0}.productcell{display:flex;align-items:center;gap:10px;min-width:230px}.thumb{width:58px;height:53px;object-fit:cover;border-radius:7px}.productcell a{font-weight:750;color:#1c5233;text-decoration:none}.productcell small{display:block;color:#718075;margin-top:3px}select,input[type=number],input[type=text],textarea{font:inherit;border:1px solid #cbd6cc;border-radius:8px;padding:8px;background:white;color:#1a2e20}select{max-width:175px}input[type=number]{width:83px;text-align:right}.detail{scroll-margin-top:16px}.detailhead{display:flex;align-items:start;justify-content:space-between;gap:12px}.gallery{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.6fr));gap:7px;margin:12px 0}.gallery img{width:100%;height:180px;object-fit:cover;border-radius:9px;cursor:zoom-in;background:#eef0e9}.gallery img:first-child{height:180px}.gallery figure{margin:0;position:relative}.gallery figcaption{position:absolute;bottom:5px;left:5px;background:#123d2ddc;color:white;font-size:11px;border-radius:5px;padding:3px 5px}.detailsgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.detailsgrid h3{margin:4px 0 5px;font-size:14px}.detailsgrid p{margin:0 0 10px;line-height:1.5;font-size:14px}.detailsgrid a{color:#226843}.priceboxes{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0}.pricebox{background:#f0f6f0;padding:8px 11px;border-radius:8px;font-size:13px}.pricebox b{display:block;font-size:18px}.note{border-left:4px solid #d6a542;background:#fff9e9;padding:11px 13px;border-radius:6px;line-height:1.5;font-size:14px}.response{width:100%;height:180px;line-height:1.45;margin:10px 0}.small{font-size:12px}.links{display:flex;gap:12px;flex-wrap:wrap}.links a{color:#236744}.pill{display:inline-block;background:#e8efea;color:#355b42;padding:4px 7px;border-radius:99px;font-size:11px}.banner{background:#fff7de;border-color:#e9d99d}dialog{border:0;border-radius:12px;padding:12px;max-width:min(95vw,1000px)}dialog img{max-width:90vw;max-height:85vh;object-fit:contain}dialog::backdrop{background:#000a}@media(max-width:760px){.topgrid,.detailsgrid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.gallery img{height:150px}.wrap{padding:12px}.panel{padding:15px}}
+/* Les cases de prix restent proches de la largeur de leurs chiffres. */
+input[type=number].priceedit{width:55px;min-width:55px;padding:5px 3px;text-align:center;appearance:textfield;-moz-appearance:textfield}input.priceedit::-webkit-inner-spin-button,input.priceedit::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.global-actions{display:flex;gap:6px;flex-wrap:wrap}.global-actions button{background:#edf4ee;color:#245437;padding:8px 10px;font-size:13px;border:1px solid #d5e0d6}.global-actions button[aria-pressed=true]{background:#d8efdc;border-color:#287343;color:#124c28}.pricecell{white-space:nowrap;cursor:pointer;border-left:1px solid transparent;border-right:1px solid transparent}.pricecell.is-selected{background:#202a23;color:white;box-shadow:inset 0 0 0 2px #111;border-radius:7px}.pricecell.is-selected .price-caption,.pricecell.is-selected .euro-mark{color:white}.price-caption{display:block;font-size:11px;font-weight:750;margin-bottom:3px;color:#4b6a54}.pricecell .euro-mark{font-size:12px;color:#637169}.mode-radio{position:absolute;opacity:0;width:1px;height:1px}.pricecell:focus-within{outline:2px solid #1b3123;outline-offset:1px}.extra-choices{display:flex;gap:9px;align-items:center;flex-wrap:wrap;min-width:245px}.extra-choices label{display:inline-flex;align-items:center;gap:3px;font-size:12px;white-space:nowrap;cursor:pointer}.extra-choices input{accent-color:#17221a;margin:0}.parts-editor{display:block;margin-top:6px;font-size:11px;line-height:1.3;max-width:230px}.parts-editor[hidden]{display:none}.parts-editor input{margin-top:3px}.partsedit{width:61px!important}.warn{color:#9a531c;font-size:11px;display:block;margin-top:3px}.excluded{color:#6e776d;font-size:12px}.choice-hint{margin:9px 0 0}.tablewrap table{min-width:1050px}.tablewrap th,.tablewrap td{padding:9px 6px}.tablewrap .productcell{min-width:205px}.table-instruction{font-weight:750;margin:3px 0 1px}.table-subinstruction{font-size:12px;color:#5d6e65;margin:0 0 12px}
+th .thhelp{display:block;font-size:10px;font-weight:400;line-height:1.35;letter-spacing:0;text-transform:none;color:#60756a;max-width:205px;margin-top:3px}.head-choice{background:transparent;color:#365b42;padding:5px 7px;border-radius:6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;border:1px solid #bfd2c1}.head-choice[aria-pressed=true]{background:#202a23;color:white;border-color:#111}.pricecell .price-caption{display:none}.na-cell{color:#9daaa0;text-align:center}.estimate-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.uncertain-gallery{display:flex;gap:9px}.uncertain-gallery img{width:125px;height:120px;object-fit:cover;border-radius:8px}
+
+.repair-editor{margin-top:7px;padding:8px;background:#f4f6f2;border-radius:8px;max-width:245px;font-size:12px;line-height:1.35}.repair-editor[hidden],.repair-editor [hidden]{display:none}.repair-editor label{display:block;margin-top:5px;cursor:pointer}.repair-editor input[type=radio]{accent-color:#17221a}
+
+:root{color:#203128;background:#e8eee8}
+body{background:linear-gradient(180deg,#e1e9e1 0,#eaf0e8 360px,#edf1e9 100%)}
+header{background:linear-gradient(130deg,#274d3d,#345d49);padding-top:27px;padding-bottom:30px}
+header p{color:#e1eee1}
+.panel{background:#f9fbf7;border-color:#dbe5d9;box-shadow:0 6px 25px #23432a0d}
+.panel.banner{background:#f8f2df}
+.panel:hover{box-shadow:0 8px 27px #23432a13}
+.tablewrap{overflow-x:auto;border-radius:12px}
+table{min-width:1120px}
+.item-row{transition:background .22s ease}
+.item-row:hover{background:#eff5ed}
+.item-row.is-touched .productcell:after{content:'✓';margin-left:auto;color:#397455;font-weight:800;font-size:13px}
+.pricecell{transition:background .18s ease,box-shadow .18s ease}
+.pricecell:hover:not(.is-selected){background:#e8f1e7}
+.pricecell.is-selected{background:#2c4737;box-shadow:inset 0 0 0 1px #23432f}
+.pricecell input.priceedit{background:#fff}
+.option-chip,.status-chip{border:1px solid #cddacb;background:#f2f6ef;color:#335743;border-radius:8px;padding:5px 7px;font-size:11px;line-height:1.2;font-weight:650;white-space:nowrap;transition:background .16s ease,transform .16s ease,border-color .16s ease}
+.option-chip:hover,.status-chip:hover,.pricebox:hover{transform:translateY(-1px);background:#e1ecdf}
+.option-chip.is-selected,.status-chip.is-selected{background:#2c4737;border-color:#2c4737;color:white}
+.status-chip[data-status=broken].is-selected,.status-chip[data-status=issues].is-selected{background:#a15b37;border-color:#a15b37}
+.extra-choices{display:flex;gap:4px;min-width:0;flex-wrap:wrap}
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(78px,1fr));gap:4px;min-width:170px}
+.status-chip{white-space:normal;min-height:27px}
+.row-expansion[hidden]{display:none}
+.row-expansion td{padding:0 8px 9px;border-bottom:1px solid #dfe8de}
+.inline-editor{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#eaf1e8;border:1px solid #d2e0d0;border-radius:10px;padding:10px 12px;animation:openRow .2s ease-out}
+.inline-editor [hidden]{display:none!important}
+.repair-editor{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:none;margin:0;padding:0;background:transparent}
+.repair-editor>span{font-size:12px;font-weight:700;color:#365641}
+.repair-editor label,.parts-editor label{font-size:12px;white-space:nowrap}
+.fault-editor{display:flex;align-items:center;gap:7px;flex:1 1 270px;font-size:12px;font-weight:700;color:#365641}
+.fault-editor input{flex:1;min-width:160px;padding:6px 8px}
+.priceboxes{margin-bottom:4px}
+.pricebox{border:1px solid #d6e4d4;background:#eaf3e9;color:#2b4935;text-align:left;padding:8px 11px;transition:background .16s ease,transform .16s ease,box-shadow .16s ease}
+.pricebox.is-selected{background:#2c4737;color:white;border-color:#2c4737;box-shadow:0 3px 11px #1f41262b}
+.pricebox.is-selected b{color:white}
+.detail-choice-hint{margin:0 0 13px;color:#617769;font-size:12px}
+.save-strip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;margin:12px 0 16px;padding:10px 12px;border:1px solid #d5e5d3;background:#eaf3e8;border-radius:11px;color:#285039;font-size:12px}
+.save-strip #progress-text{font-weight:750}
+.save-strip #save-state{font-weight:700}
+.progress-track{grid-column:1/-1;height:5px;border-radius:99px;background:#d2e2cf;overflow:hidden}
+#progress-bar{height:100%;width:0;background:#5a9a69;border-radius:99px;transition:width .3s ease}
+.mobile-global{display:none}
+.mobile-label{display:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #47865a;outline-offset:2px}
+@keyframes openRow{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:850px){
+  header{padding:22px 16px 27px}
+  .wrap{padding:10px}
+  .panel{padding:15px;margin-bottom:12px;border-radius:14px}
+  .mobile-global{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 12px;font-size:12px;color:#47644e}
+  .mobile-global .head-choice{font-size:11px}
+  .tablewrap{overflow:visible}
+  table,tbody{display:block;width:100%;min-width:0!important}
+  thead{display:none}
+  .item-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 3px;padding:12px 0;border-top:1px solid #dce5da}
+  .item-row td{display:block;border:0;padding:0;min-width:0}
+  .item-row td:first-child,.item-row td:nth-child(5),.item-row td:nth-child(6),.item-row td:nth-child(7){grid-column:1/-1}
+  .productcell{min-width:0!important}
+  .pricecell,.na-cell{border:1px solid #d9e3d7!important;border-radius:9px;padding:7px!important;text-align:center;min-height:62px}
+  .pricecell.is-selected{border-color:#2c4737!important}
+  .mobile-label{display:block;margin-bottom:3px;font-size:11px;font-weight:750;color:#496b51}
+  .pricecell.is-selected .mobile-label{color:white}
+  .na-cell{color:#8b9b8e}
+  .extra-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .option-chip{white-space:normal;min-height:32px}
+  .status-grid{min-width:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .status-chip{font-size:10px;padding:5px 3px}
+  .item-row .num{text-align:left;font-size:12px;color:#456248}
+  .item-row .num:before{content:'Prix retenu : ';font-weight:700}
+  .row-expansion{display:block;margin-bottom:5px}
+  .row-expansion td{display:block;padding:0 0 10px}
+  .inline-editor{align-items:stretch;gap:9px}
+  .repair-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .repair-editor>span,.repair-editor label{grid-column:1/-1}
+  .fault-editor{display:grid;gap:4px;flex-basis:100%}
+  .fault-editor input{width:100%}
+  .save-strip{grid-template-columns:1fr;gap:5px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery img{height:148px}
+}
+@media(max-width:420px){
+  .status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .detailhead h2{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Douceur du soir : surfaces sombres, lumière chaude, choix lisibles. */
+:root{color:#eee9e2;background:#171b23;color-scheme:dark}
+body{color:#eee9e2;background:radial-gradient(circle at 8% 0%,#343043 0,transparent 380px),linear-gradient(180deg,#1c202b,#171b23 480px,#191d26)}
+header{background:linear-gradient(125deg,#302b40,#252b38 65%,#323447);border-bottom:1px solid #ffffff16}
+header p{color:#d8d0d5}
+.panel,.panel:hover{background:#242a35;border-color:#393d48;box-shadow:0 10px 32px #0000001c}
+.panel.banner{background:#302c35;border-color:#594b4b}
+.eyebrow{color:#e2af88}
+.muted,.table-subinstruction,.detail-choice-hint{color:#beb9b7}
+th{color:#c8bcb2;border-color:#49464b}
+td{border-color:#3a3d45}
+.row-expansion td{border-color:#3e4148}
+.item-row:hover{background:#2c303c}
+.item-row.is-touched .productcell:after{color:#e5b28a}
+.productcell a,.detailsgrid a,.links a{color:#e9bb98}
+.productcell small{color:#b6b2b4}
+.pill{background:#393943;color:#ded3cb}
+button{background:#bd896e;color:#211d21}
+button.secondary,.global-actions button,.mobile-global .head-choice{background:#373945;color:#efe7dd;border:1px solid #53505a}
+.head-choice{background:#373945;color:#efe7dd;border-color:#706774}
+.head-choice[aria-pressed=true]{background:#e2ad87;color:#211d21;border-color:#e2ad87}
+button:hover{filter:brightness(1.09)}
+.global-actions button[aria-pressed=true]{background:#e2ad87;border-color:#e2ad87;color:#211d21}
+.choices label{background:#303541;border-color:#55515a;color:#eee9e2}
+.choices label:has(input:checked){background:#6b5260;border-color:#d6a384;color:#fff4e7}
+select,input[type=number],input[type=text],textarea{background:#1b222d;border-color:#51515b;color:#f5eee7}
+input::placeholder,textarea::placeholder{color:#a7a4aa}
+input[type=radio]{accent-color:#e3aa83}
+.pricecell:hover:not(.is-selected){background:#343946}
+.pricecell.is-selected{background:#725768;color:#fff5ee;box-shadow:inset 0 0 0 1px #e6b38d}
+.pricecell input.priceedit{background:#f4e9dc;color:#272330;border-color:#d0bfae}
+.price-toggle{display:inline-grid;place-items:center;vertical-align:middle;width:19px;height:19px;padding:0;margin-right:3px;border:1px solid #6b6370;border-radius:6px;background:#3a3b48;color:transparent;font-size:12px;line-height:1}
+.price-toggle[aria-pressed=true]{background:#e8b58c;border-color:#e8b58c;color:#29232b}
+.price-toggle:hover{background:#705569;color:#fff4ea}
+.pricecell .euro-mark,.mobile-label{color:#b8b2b6}
+.pricecell.is-selected .euro-mark,.pricecell.is-selected .mobile-label{color:#fff3e9}
+.option-chip,.status-chip{background:#333945;border-color:#555560;color:#eee7dd}
+.option-chip:hover,.status-chip:hover,.pricebox:hover{background:#484654}
+.option-chip.is-selected,.status-chip.is-selected{background:#785d70;border-color:#dcaa88;color:#fff4ea}
+.status-chip[data-status=broken].is-selected,.status-chip[data-status=issues].is-selected{background:#a36c5e;border-color:#e5ad8b;color:#fff7ef}
+.inline-editor{background:#303642;border-color:#4d4b58}
+.repair-editor>span,.fault-editor{color:#e7d3c4}
+.pricebox{background:#303743;border-color:#51525d;color:#efe6dc}
+.pricebox.is-selected{background:#765b71;border-color:#e2ac89;color:#fff8f1;box-shadow:0 5px 16px #0f0d1555}
+.pricebox.is-selected b{color:#fff8f1}
+.save-strip{background:#303743;border-color:#55515a;color:#f3dcc9}
+.progress-track{background:#4b4754}
+#progress-bar{background:linear-gradient(90deg,#d28d81,#e3b58a)}
+.note{background:#393039;border-left-color:#e0ad84;color:#f0e2d3}
+.warn{color:#eab191}
+.excluded,.na-cell{color:#b7b2b3}
+dialog{background:#242a35;color:#eee9e2}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #f1c49e}
+@media(max-width:850px){
+  .mobile-global{color:#cbbfb9}
+  .item-row{border-color:#49464b}
+  .pricecell,.na-cell{border-color:#56505c!important}
+  .pricecell.is-selected{border-color:#e6b38d!important}
+  .pricecell input.priceedit{width:48px;min-width:48px}
+  .item-row .num{color:#d8c6b7}
+}
+.shared-response{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font:inherit;font-size:.88rem;color:inherit;max-height:22rem;overflow:auto;padding:1rem;border-radius:.75rem;background:#1a222f}
+#submit:disabled{opacity:.6;cursor:wait}
+details{margin-top:1rem}details summary{cursor:pointer}
+
+</style></head><body><header><h1>Inventaire de vente</h1><p>52 photos examinées · 16 lots identifiés · estimation indicative au 4 décembre 2026<br>Un tableau pour décider vite, puis le détail et les photos pour chaque annonce.</p></header><main class="wrap">
+<section class="panel"><div class="toolbar"><div><div class="eyebrow">Choisis en quelques clics</div><h2>Produits et décisions</h2></div><button class="secondary" id="reset">Réinitialiser les choix</button></div><p class="table-instruction">Choisis ce qui te semble juste, produit par produit. Un clic sur Rapide, Normal ou Préparé en haut applique ce choix à tous. Tu peux modifier chaque prix. Si tu ne veux pas vendre un produit, ne sélectionne aucun prix ni « Pour pièces ». Un clic sur un prix déjà choisi l’enlève. Deux choix sont montrés en exemple ; pour les autres, c’est à toi de voir. Indique aussi ce que tu sais du fonctionnement : « Non vérifié » convient si tu ne l’as pas essayé.</p><p class="table-subinstruction">(La sélection indique ta préférence pour ce produit. Si tu choisis « Préparé » pour tous, les objets sans préparation utile passent en « Normal ».)</p><div class="save-strip" aria-live="polite"><span id="progress-text">0 produit renseigné</span><span id="save-state">Tes choix seront enregistrés automatiquement</span><div class="progress-track"><div id="progress-bar"></div></div></div><div class="mobile-global">Tout passer en : <button type="button" class="head-choice" data-all="quick">Rapide</button><button type="button" class="head-choice" data-all="normal">Normal</button><button type="button" class="head-choice" data-all="prepared">Préparé</button></div><div class="tablewrap"><table><thead><tr><th>Produit<small class="thhelp">Clique sur le nom pour voir les photos et les comparatifs ↓</small></th><th><button type="button" class="head-choice" data-all="quick">Rapide</button></th><th><button type="button" class="head-choice" data-all="normal">Normal</button></th><th><button type="button" class="head-choice" data-all="prepared">Préparé</button></th><th>Autre décision</th><th>Fonctionnement</th><th>Prix retenu</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted small">« Garder » et « Je répare moi-même » restent hors total. « Vendre en l’état » et « Pour pièces » permettent un prix distinct, modifiable ; la panne sera indiquée dans la réponse à transmettre.</p></section>
+<section class="panel"><div class="eyebrow">Dernière étape</div><h2>Valider tes réponses</h2><p class="muted">Tes choix reviennent si tu rouvres ce site dans le même navigateur, sur le même appareil. Cette nouvelle version démarre avec des exemples ; tes nouvelles réponses seront ensuite sauvegardées. Quand tu as terminé, clique sur « Valider mes réponses ». Elles seront enregistrées sur le site et Maël pourra les consulter.</p><button id="submit">Valider mes réponses</button> <span id="submitstatus" class="small" role="status"></span><p class="muted small" id="shared-status">Aucune réponse validée pour le moment.</p><details><summary>Voir le récapitulatif actuel</summary><textarea class="response" id="response" readonly aria-label="Récapitulatif"></textarea></details><details><summary>Voir la dernière réponse validée</summary><pre id="shared-response" class="shared-response"></pre></details></section>
+<section class="panel"><div class="estimate-panel"><div><div class="eyebrow">Estimation du panier</div><div class="total" id="total">—</div><p class="muted">Somme des produits à vendre au prix choisi. Les lots gardés ou conservés pour réparation sont exclus ; les ventes en l’état sont comptées.</p></div><div class="stats"><div class="stat"><b id="count">16</b><span class="small">lots à vendre</span></div><div class="stat"><b id="checked">0/16</b><span class="small">états renseignés</span></div><div class="stat"><b id="overrides">0</b><span class="small">choix particuliers</span></div></div></div><p class="muted"><b>Préparé :</b> nettoyage complet, essai de fonctionnement et nouvelles photos/annonces lorsqu’un tel travail apporte quelque chose. Les prix Rapide, Normal et Préparé supposent un appareil fonctionnel, à vérifier avant publication ; une panne se traite avec le choix « À réparer ».</p><p class="muted small"><b>Base des estimations :</b> prix d’annonces comparables, en écartant les offres manifestement hors catégorie, pour pièces ou en panne. Rapide vise le bas des offres pertinentes ; Normal, le cœur du marché ; Préparé, un appareil propre et testé. Ces prix sont des prix d’annonce, pas des ventes garanties.</p><div class="note"><b>Proposition en deux temps :</b> publier d’abord pendant une semaine au prix choisi. Si cela ne part pas, décider ensemble d’un nettoyage complet, de nouveaux essais et de meilleures photos. Une rémunération supplémentaire pour ce travail serait alors discutée selon la valeur réellement vendue et le temps passé ; aucun pourcentage n’est fixé ici et elle ne s’applique pas à la première semaine.</div></section>
+<section class="panel banner"><h2>Ce qui change vraiment la valeur</h2><p class="muted">Sur les bacs inox et la marmite, une salissure superficielle se retire assez facilement : l’effet sur le prix reste limité si l’inox est sain. Pour les machines à glaçons, le café et la vitrine froide, l’acheteur a surtout besoin de savoir si l’appareil fonctionne, atteint la bonne température et peut être nettoyé jusque dans les zones en contact avec les aliments. Le règlement européen demande que ces équipements soient effectivement nettoyés et, si nécessaire, désinfectés. Ne pas annoncer « prêt à l’emploi » avant ces vérifications.</p><div class="links"><a href="https://eur-lex.europa.eu/eli/reg/2004/852/oj" target="_blank" rel="noreferrer">Règlement (CE) 852/2004</a><a href="https://agriculture.gouv.fr/sites/default/files/GBPH_AideAlimentaire_v2_final_0.pdf" target="_blank" rel="noreferrer">Guide officiel de nettoyage</a></div></section>
+<div id="details"></div><section class="panel"><div class="eyebrow">À identifier</div><h2>Deux photos non attribuées</h2><p class="muted">Les clichés 10 et 11 montrent l’arrière d’un appareil frigorifique. Ils ne prouvent pas qu’il s’agit de la cave à cigares ; ils restent hors des lots identifiés et hors du total jusqu’à une photo de face ou une plaque de référence.</p><div class="uncertain-gallery"><img src="photos/10.jpeg" alt="Arrière d’un appareil frigorifique, vue 10"><img src="photos/11.jpeg" alt="Arrière d’un appareil frigorifique, vue 11"></div><p class="muted">Plusieurs éléments inox démontés sont désormais visibles dans le catalogue. Leur identification comme plonge complète reste à confirmer avant l’annonce.</p></section><section class="panel"><h2>Pour les annonces</h2><p class="muted">Chaque fiche montre la photo réelle conseillée en premier et les autres angles utiles. Les copies strictement identiques ont été retirées du dossier de livraison ; les angles utiles ont été conservés. Une photo du produit neuf peut illustrer une référence uniquement si la correspondance est confirmée et si elle est explicitement légendée « photo fabricant, produit neuf illustratif ». La première image de l’annonce doit montrer l’objet réellement vendu. Les liens fabricant ci-dessous ne certifient pas le modèle exact quand la plaque est illisible.</p></section></main><dialog id="zoom" onclick="this.close()"><img alt="Photo agrandie" id="zoomimg"></dialog><script>
+const items=[{"id": "fontaine", "name": "Fontaine à chocolat GGM Gastro", "category": "Préparation", "photos": [3, 1, 2], "ref": "GGM Gastro ; modèle exact à relever sur la plaque", "new": "https://www.ggmgastro.com/fr-fr-eur/cafe-glace-und-gaufres/glaces-patisserie-und-plus/fontaines-a-chocolat", "newlabel": "Gamme fabricant (modèle à confirmer)", "prices": [40, 65, 90], "reason": "Inox visiblement sale mais nettoyable ; étage et cuve présents. Chauffe et vis sans fin non essayées. Une enchère comparable GGM Gastro était estimée 50–80 €, ce qui borne prudemment le lot.", "check": "Chauffe, rotation de la vis, câble et présence de toutes les pièces.", "market": "https://adjuge.io/app/lot/moniteur/2335755?category=592&page_size=50", "parts": 25, "prepared": true, "repairPrice": 25}, {"id": "marmite", "name": "Grande marmite inox", "category": "Inox", "photos": [6], "ref": "Marque et contenance à mesurer", "new": "", "newlabel": "", "prices": [45, 75, 75], "prepared": false, "parts": 20, "reason": "Marmite distincte de la fontaine à chocolat. Parois marquées et couvercle non visible ; l’état intérieur et la contenance détermineront le prix. Des marmites inox de grande taille sont affichées autour de 50–120 € selon capacité et marque.", "check": "Mesurer diamètre/hauteur, vérifier fond, poignées, corrosion et présence du couvercle.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/marmite-inox", "repairPrice": 25}, {"id": "vitrine", "name": "Vitrine de comptoir vitrée", "category": "Présentation", "photos": [5], "ref": "Marque et modèle non lisibles ; réfrigération à confirmer", "new": "", "newlabel": "", "prices": [110, 180, 260], "reason": "Structure et vitrages visibles, poussiéreux mais nettoyables. Les vitrines de comptoir se voient de moins de 200 € à plusieurs centaines d’euros selon la taille et la réfrigération ; une offre isolée très basse ne suffit pas à fixer le prix. Confirmer le groupe froid avant de publier comme vitrine réfrigérée.", "check": "Vérifier si elle est réfrigérée ; si oui, mesurer la température après fonctionnement et contrôler vitre, éclairage, portes.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/vitrine-comptoir", "parts": 40, "prepared": true, "old_prices": [80, 150, 240], "repairPrice": 65}, {"id": "tv", "name": "Téléviseur Continental Edison", "category": "Divers", "photos": [7], "ref": "Continental Edison ; taille et modèle à lire au dos", "new": "", "newlabel": "", "prices": [30, 60, 60], "reason": "Écran éteint et poussiéreux ; diagonale, télécommande et affichage inconnus. Les annonces Continental Edison se situent souvent autour de 40–110 € selon taille et état.", "check": "Allumage, image, son, entrées HDMI, télécommande et taille.", "market": "https://www.leboncoin.fr/ck/photo_audio_video/television-continental-edison", "parts": 15, "prepared": false, "repairPrice": 20}, {"id": "sanmarco", "name": "Machine à café La San Marco", "category": "Café", "photos": [8], "ref": "La San Marco ; nombre de groupes et modèle à confirmer", "new": "https://lasanmarco.com/en/products-list/", "newlabel": "Gamme fabricant (modèle à confirmer)", "prices": [250, 450, 600], "reason": "Grosse machine professionnelle, très poussiéreuse, sans essai ni accessoires confirmés. Prix volontairement prudent : état interne, alimentation et nombre de groupes peuvent faire varier fortement sa valeur.", "check": "Plaque modèle, nombre de groupes, alimentation, chauffe, pression, extraction, vapeur, fuites et porte-filtres.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/machine-a-cafe-professionnel", "parts": 100, "prepared": true, "old_prices": [180, 350, 550], "repairPrice": 150}, {"id": "glacons-beige", "name": "Machine à glaçons beige", "category": "Froid", "photos": [12, 17, 13], "ref": "Logo bleu visible ; marque et modèle à confirmer", "new": "", "newlabel": "", "prices": [160, 250, 360], "reason": "Bac ouvert, saletés visibles ; aucune preuve de production de glaçons. Le nettoyage intérieur et la vérification du cycle comptent davantage que la poussière de façade.", "check": "Plaque, arrivée/évacuation d’eau, cycle complet, production réelle, bac et odeur.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/machine-a-glacons", "parts": 50, "prepared": true, "old_prices": [90, 170, 280], "repairPrice": 95}, {"id": "scotsman", "name": "Machine à glaçons Scotsman GP30", "category": "Froid", "photos": [15, 14, 16, 24], "ref": "Scotsman GP30 (marquage visible)", "new": "https://www.scodif.fr/image/data/GP/CARTE/DOC/Doc-GP30-Fr-09-12.pdf", "newlabel": "Fiche GP30 (référence à valider sur plaque)", "prices": [200, 320, 450], "reason": "Référence GP30 lisible ; carrosserie marquée et intérieur à contrôler. Les offres autour de 400 € concernent généralement une machine dont la production est démontrée. Le prix rapide reste inférieur, sans assimiler la poussière à une panne.", "check": "Plaque, refroidissement air/eau, raccordements, cycle complet, glaçons et état du bac.", "market": "https://www.leboncoin.fr/cl/_materiel_professionnel_/cp_rueil-malmaison/p-9", "parts": 80, "prepared": true, "old_prices": [150, 270, 400], "repairPrice": 120}, {"id": "coffre", "name": "Petit coffre électronique", "category": "Divers", "photos": [20, 18, 19], "ref": "Marquage display4top ; modèle non confirmé", "new": "", "newlabel": "", "prices": [20, 35, 35], "reason": "Petit coffre sale mais structure visible. La valeur dépend surtout du code, des clés de secours et de la capacité à le fermer et rouvrir ; estimation indicative faute de référence fiable.", "check": "Code, clé de secours, piles, fermeture et ouverture répétées.", "market": "https://www.leboncoin.fr/ck/equipements_fournitures_de_bureau/petit-coffre-fort", "parts": 10, "prepared": false, "repairPrice": 10}, {"id": "bacs", "name": "Lot de bacs gastronormes inox", "category": "Inox", "photos": [51, 50, 23, 21], "ref": "Formats GN et quantité exacte à compter", "new": "", "newlabel": "", "prices": [70, 110, 110], "reason": "Les nouvelles vues montrent plusieurs bacs supplémentaires ; réunis en un seul lot pour éviter le doublon. Le nombre exact, les formats GN, les couvercles et les éventuelles déformations restent à vérifier. Un simple nettoyage change peu la valeur de l’inox sain.", "check": "Compter les bacs et couvercles, relever formats/profondeurs, contrôler bosses et corrosion.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/bac-gastro-inox", "parts": 25, "prepared": false, "repairPrice": 40}, {"id": "robot", "name": "Robot Silvercrest Monsieur Cuisine Connect", "category": "Préparation", "photos": [22], "ref": "Silvercrest Monsieur Cuisine Connect (à confirmer sur plaque)", "new": "https://corporate.lidl.fr/espace-presse/communiques-de-presse/cp_mcc", "newlabel": "Présentation officielle du Connect", "prices": [50, 75, 105], "reason": "Bol, couvercle et bloc visibles ; autres accessoires non confirmés. Les annonces Connect se concentrent souvent autour de 70–130 € ; la saleté et les pièces manquantes abaissent le prix.", "check": "Allumage, chauffe, rotation, balance, verrouillage et accessoires fournis.", "market": "https://www.leboncoin.fr/ck/electromenager/monsieur-cuisine-connect-silvercrest", "parts": 30, "prepared": true, "repairPrice": 30}, {"id": "reneka", "name": "Machine à café Reneka, deux groupes", "category": "Café", "photos": [25, 27], "ref": "Reneka ; famille Viva probable, modèle exact à confirmer", "new": "https://www.reneka.com/en/viva-series", "newlabel": "Gamme Viva fabricant (correspondance à confirmer)", "prices": [350, 600, 750], "reason": "Deux groupes visibles ; poussière et absence de test. Des Reneka Viva deux groupes sont affichées vers 550–750 €, mais un état non démontré justifie une forte décote.", "check": "Plaque, chauffe, pression, deux extractions, vapeur, fuites, porte-filtres et accessoires.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/reneka", "parts": 120, "prepared": true, "old_prices": [250, 450, 700], "repairPrice": 210}, {"id": "cave", "name": "Cave à cigares vitrée (à confirmer)", "category": "Présentation", "photos": [26, 80], "ref": "Cave à cigares probable ; marque et modèle à relever", "new": "", "newlabel": "", "prices": [80, 150, 250], "reason": "La vue porte ouverte confirme des clayettes en bois ; l’usage cave à cigares paraît probable. La présence d’un système d’humidification et la référence exacte restent à vérifier. Les deux vues arrière 10 et 11 ne sont toujours pas attribuées à cette cave.", "check": "Plaque, fonction humidification, hygromètre, température si régulée, joint et serrure.", "market": "https://www.leboncoin.fr/ck/ameublement/armoire-cave", "parts": 25, "prepared": true, "repairPrice": 50}, {"id": "lave-vaisselle-capot", "name": "Lave-vaisselle professionnel à capot (plonge)", "category": "Lavage", "photos": [37, 38, 40, 34, 35], "ref": "Marque et modèle à relever sur la plaque", "new": "", "newlabel": "", "prices": [400, 650, 850], "parts": 100, "prepared": true, "reason": "Capot, cuve et commandes visibles ; façade basse ouverte, sans panne constatée mais cycle non essayé. Plusieurs annonces de lave-vaisselle à capot se situent entre 400 et 1 000 € ; les offres isolées à 30 ou 100 € ont été écartées faute de pouvoir vérifier leur état et leur comparabilité. Prix sous réserve de confirmer le cycle et la chauffe.", "check": "Plaque, alimentation, arrivée et évacuation, cycles de lavage, chauffe, pompe, fuites et paniers fournis.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/lave-vaisselle-capot", "old_prices": [200, 350, 550], "repairPrice": 240}, {"id": "batteur-10l", "name": "Batteur mélangeur professionnel 10 L", "category": "Préparation", "photos": [42, 41, 44], "ref": "Capacité 10 L indiquée ; marque et modèle à relever", "new": "", "newlabel": "", "prices": [180, 320, 450], "parts": 70, "prepared": true, "reason": "Capacité 10 L visible. Les annonces de batteurs 10 L complets se trouvent notamment autour de 300–400 € ; d’autres sont plus chères selon la marque. La présence du bol et des accessoires reste à confirmer avant d’utiliser le prix préparé.", "check": "Moteur, vitesses, sécurité de grille, présence du bol, fouet, palette et crochet.", "market": "https://www.leboncoin.fr/ck/equipements_pour_commerces_marches/batteur", "old_prices": [120, 220, 350], "repairPrice": 110}, {"id": "four-angelo", "name": "Four mixte Angelo Po Combistar", "category": "Cuisson", "photos": [47, 48, 45, 49], "ref": "Angelo Po Combistar ; famille BX probable, modèle exact à relever sur la plaque (FRIGELEC P0014 semble un code d’inventaire)", "new": "https://www.angelopo.com/en/products/ft/17586-COMBISTAR-BX/", "newlabel": "Gamme Combistar BX du fabricant (à confirmer)", "prices": [550, 900, 1300], "parts": 180, "prepared": true, "reason": "Four professionnel à plusieurs niveaux, intérieur sale et fonctionnement non vérifié. Les annonces Angelo Po vont de quelques centaines à plusieurs milliers d’euros selon modèle et état ; ces montants restent prudents tant que chauffe, vapeur et alimentation ne sont pas démontrées.", "check": "Plaque modèle, alimentation et puissance, chauffe, vapeur, ventilateur, commandes, joint, sonde, vidange et accessoires.", "market": "https://www.leboncoin.fr/ck/equipements_pour_restaurants_hotels/angelo-po", "old_prices": [350, 650, 1100], "repairPrice": 330}, {"id": "elements-inox", "name": "Éléments inox démontés (plonge à confirmer)", "category": "Inox", "photos": [31, 30, 28, 33], "ref": "Ensemble démonté ; usage et dimensions à confirmer", "new": "", "newlabel": "", "prices": [40, 80, 120], "parts": 25, "prepared": false, "reason": "Plusieurs panneaux et un cadre inox sont photographiés, sans vue d’ensemble assemblée ni bac de plonge identifiable. Estimation d’un lot de pièces inox, à revoir après comptage et identification ; ne pas annoncer une plonge complète à ce stade.", "check": "Compter et mesurer les éléments ; confirmer si un ou plusieurs bacs, pieds, robinet et évacuation sont présents ; vérifier les fixations.", "market": "https://www.leboncoin.fr/ck/ameublement/cuisine-professionnelle-inox", "repairPrice": 25}];
+const key='seb-catalogue-v6';
+const defaultRow=x=>({mode:x.id==='fontaine'?'prepared':x.id==='tv'?'normal':null,lastSaleMode:'quick',status:x.id==='vitrine'?'broken':x.id==='marmite'?'unknown':null,prices:[...x.prices],partsPrice:x.parts,repairPlan:'self',repairPrice:x.repairPrice,comment:'',fault:'',touched:false});
+const defaults=()=>({rows:Object.fromEntries(items.map(x=>[x.id,defaultRow(x)]))});
+let state;
+try{
+  state=JSON.parse(localStorage.getItem(key));
+  if(!state){
+    state=defaults();
+  }
+}catch{state=defaults()}
+if(!state?.rows)state=defaults();
+for(const x of items){if(!state.rows[x.id])state.rows[x.id]=defaultRow(x);else{const r=state.rows[x.id];r.repairPlan??='self';r.repairPrice??=x.repairPrice;r.fault??='';r.touched??=(r.mode!=='quick'||r.status!=='unknown'||!!r.comment||r.prices.some((p,i)=>p!==x.prices[i]))}}
+const euro=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const modes={quick:'Vente rapide',normal:'Prix normal',prepared:'Préparé',hold:'Garder — ne pas vendre',repair:'À réparer',parts:'Vente pour pièces'};
+const statusNames={unknown:'Non vérifié',works:'Fonctionne',issues:'Quelques problèmes',broken:'Ne fonctionne pas'};
+const amount=x=>{let r=state.rows[x.id];if(!r.mode||r.mode==='hold'||(r.mode==='repair'&&r.repairPlan==='self'))return 0;if(r.mode==='repair')return Number(r.repairPrice)||0;if(r.mode==='parts')return Number(r.partsPrice)||0;return Number(r.prices[{quick:0,normal:1,prepared:2}[r.mode]])||0};
+const topMode=()=>['quick','normal','prepared'].find(mode=>items.every(x=>state.rows[x.id].mode===(mode==='prepared'&&!x.prepared?'normal':mode)))||'';
+let saveAvailable=true;
+function save(id){if(id)state.rows[id].touched=true;try{localStorage.setItem(key,JSON.stringify(state));saveAvailable=true}catch{saveAvailable=false}update()}
+function chooseMode(id,mode){
+  const r=state.rows[id];r.mode=r.mode===mode?null:mode;r.lastSaleMode=mode;save(id);
+}
+function create(){
+  const photo=n=>`photos/${String(n).padStart(2,'0')}.jpeg`;
+  document.querySelectorAll('[data-all]').forEach(el=>el.onclick=()=>{
+    for(const x of items){const r=state.rows[x.id];r.mode=el.dataset.all==='prepared'&&!x.prepared?'normal':el.dataset.all;r.lastSaleMode=r.mode;r.touched=true}
+    save();
+  });
+  document.getElementById('rows').innerHTML=items.map(x=>{
+    const r=state.rows[x.id];
+    const priceCells=r.prices.map((p,i)=>{
+      const mode=['quick','normal','prepared'][i],label=['Rapide','Normal','Préparé'][i];
+      if(i===2&&!x.prepared)return '<td class="na-cell" aria-label="Préparation sans utilité particulière"><span class="mobile-label">Préparé</span>—</td>';
+      return `<td class="pricecell" data-id="${x.id}" data-choice="${mode}" aria-label="Choisir ${label.toLowerCase()} pour ${esc(x.name)}"><span class="mobile-label">${label}</span><button type="button" class="price-toggle" data-pick-id="${x.id}" data-pick-mode="${mode}" aria-label="Choisir ou retirer le prix ${label.toLowerCase()} de ${esc(x.name)}" aria-pressed="false">✓</button><input class="mode-radio" type="radio" name="mode-${x.id}" data-id="${x.id}" data-mode="${mode}" aria-label="${label} pour ${esc(x.name)}"><input class="priceedit" data-id="${x.id}" data-price="${i}" type="number" min="0" step="5" value="${p}" aria-label="Prix ${label.toLowerCase()} de ${esc(x.name)}"><span class="euro-mark"> €</span></td>`;
+    }).join('');
+    const extras=[['repair','À réparer'],['hold','Garder'],['parts','Pour pièces']].map(([value,label])=>`<button type="button" class="option-chip" data-id="${x.id}" data-extra="${value}" aria-pressed="false">${label}</button>`).join('');
+    const statuses=[['unknown','Non vérifié'],['works','Fonctionne'],['issues','Problèmes'],['broken','En panne']].map(([value,label])=>`<button type="button" class="status-chip" data-id="${x.id}" data-status="${value}" aria-pressed="false">${label}</button>`).join('');
+    return `<tr class="item-row" data-row="${x.id}"><td><div class="productcell"><img class="thumb" src="${photo(x.photos[0])}" alt=""><div><a href="#${x.id}">${esc(x.name)}</a><small>${esc(x.category)}</small></div></div></td>${priceCells}<td><div class="extra-choices">${extras}</div></td><td><div class="status-grid" aria-label="Fonctionnement de ${esc(x.name)}">${statuses}</div></td><td class="num"><span id="amt-${x.id}"></span></td></tr><tr class="row-expansion" id="expansion-${x.id}" hidden><td colspan="7"><div class="inline-editor"><div class="parts-editor" id="parts-area-${x.id}" hidden><label>Prix pour pièces : <input class="priceedit partsedit" data-id="${x.id}" data-parts type="number" min="0" step="5" value="${r.partsPrice}" aria-label="Prix pour pièces de ${esc(x.name)}"> €</label></div><div class="repair-editor" id="repair-area-${x.id}" hidden><span>Que veux-tu faire ?</span><button type="button" class="option-chip" data-id="${x.id}" data-repairplan="self" aria-pressed="false">Je répare avant de vendre</button><button type="button" class="option-chip" data-id="${x.id}" data-repairplan="sell" aria-pressed="false">Vendre en l’état</button><label id="repair-price-area-${x.id}" hidden>Prix en l’état : <input class="priceedit partsedit" data-id="${x.id}" data-repairprice type="number" min="0" step="5" value="${r.repairPrice}" aria-label="Prix en panne de ${esc(x.name)}"> €</label></div><label class="fault-editor" id="fault-area-${x.id}" hidden>Panne ou problème constaté <input type="text" data-id="${x.id}" data-fault value="${esc(r.fault)}" placeholder="Ex. ne chauffe plus, fuite à droite…" aria-label="Panne ou problème de ${esc(x.name)}"></label></div></td></tr>`;
+  }).join('');
+  document.getElementById('details').innerHTML=items.map(x=>`<section class="panel detail" id="${x.id}"><div class="detailhead"><div><div class="eyebrow">${esc(x.category)} · ${x.photos.length} photo${x.photos.length>1?'s':''} retenue${x.photos.length>1?'s':''}</div><h2>${esc(x.name)}</h2></div><a class="pill" href="#rows">↑ Tableau</a></div><div class="gallery">${x.photos.map((n,i)=>`<figure><img loading="lazy" data-zoom="${photo(n)}" src="${photo(n)}" alt="${esc(x.name)} — vue ${i+1}"><figcaption>${i===0?'Photo conseillée':'Autre angle'} · ${n}</figcaption></figure>`).join('')}</div><div class="priceboxes" aria-label="Choisir un prix pour ${esc(x.name)}">${x.prices.map((p,i)=>i===2&&!x.prepared?'':`<button type="button" class="pricebox" data-detail-id="${x.id}" data-detail-choice="${['quick','normal','prepared'][i]}" aria-pressed="false"><span>${['Rapide','Normal','Préparé'][i]}</span><b id="detail-${x.id}-${i}">${euro(state.rows[x.id].prices[i])}</b></button>`).join('')}</div><p class="detail-choice-hint">Clique sur un prix pour choisir cette option. Tu peux modifier son montant dans le tableau.</p><div class="detailsgrid"><div><h3>Identification et estimation</h3><p><b>Référence :</b> ${esc(x.ref)}</p><p>${esc(x.reason)}</p><div class="links"><a href="${esc(x.market)}" target="_blank" rel="noreferrer">Annonces comparables ↗</a>${x.new?`<a href="${esc(x.new)}" target="_blank" rel="noreferrer">${esc(x.newlabel)} ↗</a>`:''}</div></div><div><h3>Vérification rapide</h3><p>${esc(x.check)}</p><label class="small" for="note-${x.id}">Précision à transmettre</label><input style="width:100%;margin-top:5px" type="text" id="note-${x.id}" data-id="${x.id}" data-field="comment" value="${esc(state.rows[x.id].comment)}" placeholder="Ex. modèle, accessoires, détails utiles…"></div></div></section>`).join('');
+  document.querySelectorAll('[data-choice]').forEach(el=>el.onclick=event=>{if(event.target.closest('input,button'))return;chooseMode(el.dataset.id,el.dataset.choice)});
+  document.querySelectorAll('button[data-pick-id]').forEach(el=>el.onclick=()=>chooseMode(el.dataset.pickId,el.dataset.pickMode));
+  document.querySelectorAll('input[data-mode]').forEach(el=>el.onchange=()=>chooseMode(el.dataset.id,el.dataset.mode));
+  document.querySelectorAll('[data-detail-choice]').forEach(el=>el.onclick=()=>chooseMode(el.dataset.detailId,el.dataset.detailChoice));
+  document.querySelectorAll('button[data-extra]').forEach(el=>el.onclick=()=>{const r=state.rows[el.dataset.id],mode=el.dataset.extra;r.mode=r.mode===mode?(r.lastSaleMode||null):mode;save(el.dataset.id)});
+  document.querySelectorAll('button[data-status]').forEach(el=>el.onclick=()=>{const r=state.rows[el.dataset.id];r.status=r.status===el.dataset.status?null:el.dataset.status;save(el.dataset.id)});
+  document.querySelectorAll('button[data-repairplan]').forEach(el=>el.onclick=()=>{state.rows[el.dataset.id].repairPlan=el.dataset.repairplan;save(el.dataset.id)});
+  document.querySelectorAll('input[data-price]').forEach(el=>el.oninput=()=>{state.rows[el.dataset.id].prices[Number(el.dataset.price)]=Math.max(0,Number(el.value)||0);save(el.dataset.id)});
+  document.querySelectorAll('input[data-parts]').forEach(el=>el.oninput=()=>{state.rows[el.dataset.id].partsPrice=Math.max(0,Number(el.value)||0);save(el.dataset.id)});
+  document.querySelectorAll('input[data-repairprice]').forEach(el=>el.oninput=()=>{state.rows[el.dataset.id].repairPrice=Math.max(0,Number(el.value)||0);save(el.dataset.id)});
+  document.querySelectorAll('input[data-fault]').forEach(el=>el.oninput=()=>{state.rows[el.dataset.id].fault=el.value;save(el.dataset.id)});
+  document.querySelectorAll('input[data-field=comment]').forEach(el=>el.oninput=()=>{state.rows[el.dataset.id].comment=el.value;save(el.dataset.id)});
+  document.querySelectorAll('[data-zoom]').forEach(el=>el.onclick=()=>{document.getElementById('zoomimg').src=el.dataset.zoom;document.getElementById('zoom').showModal()});
+  update();
+}
+function update(){
+  const total=items.reduce((sum,x)=>sum+amount(x),0),selected=topMode(),counts={};
+  const forSale=x=>{const r=state.rows[x.id];return !!r.mode&&r.mode!=='hold'&&!(r.mode==='repair'&&r.repairPlan==='self')};
+  for(const x of items){const mode=state.rows[x.id].mode;if(mode)counts[mode]=(counts[mode]||0)+1}
+  document.getElementById('total').textContent=euro(total);
+  document.getElementById('checked').textContent=items.filter(x=>state.rows[x.id].status!=null).length+'/'+items.length;
+  document.getElementById('overrides').textContent=Object.values(counts).reduce((a,b)=>a+b,0)-Math.max(0,...Object.values(counts));
+  document.getElementById('count').textContent=items.filter(forSale).length;
+  const done=items.filter(x=>state.rows[x.id].touched).length;
+  document.getElementById('progress-text').textContent=`${done}/${items.length} produits renseignés par toi`;
+  document.getElementById('progress-bar').style.width=`${100*done/items.length}%`;
+  document.getElementById('save-state').textContent=!saveAvailable?'Sauvegarde indisponible sur ce navigateur':done?'✓ Tes choix sont enregistrés sur cet appareil':'Tes choix seront enregistrés automatiquement';
+  document.querySelectorAll('[data-all]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.all===selected)));
+  for(const x of items){
+    const r=state.rows[x.id],showFault=['issues','broken'].includes(r.status)||['repair','parts'].includes(r.mode);
+    document.querySelector(`[data-row="${x.id}"]`).classList.toggle('is-touched',!!r.touched);
+    document.querySelectorAll(`input[name="mode-${x.id}"]`).forEach(el=>el.checked=el.dataset.mode===r.mode);
+    document.querySelectorAll(`[data-id="${x.id}"][data-choice]`).forEach(el=>el.classList.toggle('is-selected',el.dataset.choice===r.mode));
+    document.querySelectorAll(`button[data-pick-id="${x.id}"]`).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.pickMode===r.mode)));
+    document.querySelectorAll(`button[data-id="${x.id}"][data-extra]`).forEach(el=>{const on=el.dataset.extra===r.mode;el.classList.toggle('is-selected',on);el.setAttribute('aria-pressed',String(on))});
+    document.querySelectorAll(`button[data-id="${x.id}"][data-status]`).forEach(el=>{const on=el.dataset.status===r.status;el.classList.toggle('is-selected',on);el.setAttribute('aria-pressed',String(on))});
+    document.querySelectorAll(`[data-detail-id="${x.id}"]`).forEach(el=>{const on=el.dataset.detailChoice===r.mode;el.classList.toggle('is-selected',on);el.setAttribute('aria-pressed',String(on))});
+    document.getElementById(`expansion-${x.id}`).hidden=!(r.mode==='repair'||r.mode==='parts'||showFault);
+    document.getElementById(`parts-area-${x.id}`).hidden=r.mode!=='parts';
+    document.getElementById(`repair-area-${x.id}`).hidden=r.mode!=='repair';
+    document.getElementById(`repair-price-area-${x.id}`).hidden=r.mode!=='repair'||r.repairPlan!=='sell';
+    document.getElementById(`fault-area-${x.id}`).hidden=!showFault;
+    document.querySelectorAll(`button[data-id="${x.id}"][data-repairplan]`).forEach(el=>{const on=el.dataset.repairplan===r.repairPlan;el.classList.toggle('is-selected',on);el.setAttribute('aria-pressed',String(on))});
+    r.prices.forEach((p,i)=>{const el=document.getElementById(`detail-${x.id}-${i}`);if(el)el.textContent=euro(Number(p)||0)});
+    const target=document.getElementById('amt-'+x.id);
+    if(!r.mode)target.innerHTML='<span class="excluded">Non vendu</span>';
+    else if(r.mode==='hold')target.innerHTML='<span class="excluded">Non vendu</span>';
+    else if(r.mode==='repair'&&r.repairPlan==='self')target.innerHTML='<span class="excluded">Après réparation</span>';
+    else if(r.mode==='repair')target.innerHTML=euro(amount(x))+'<span class="warn">Panne à signaler</span>';
+    else target.innerHTML=euro(amount(x))+(r.status==='broken'&&r.mode!=='parts'?'<span class="warn">Prix à revoir</span>':'');
+  }
+  const lines=['INVENTAIRE SEB — réponse','Total provisoire des choix renseignés : '+euro(total),'Produits avec prix retenu : '+document.getElementById('count').textContent+'/'+items.length,''];
+  for(const x of items){
+    const r=state.rows[x.id];let decision=r.mode?modes[r.mode]:'Ne pas vendre',price=r.mode?(r.mode==='hold'?'hors total':euro(amount(x))):'hors total';
+    if(r.mode==='repair'&&r.repairPlan==='self'){decision='Je répare moi-même avant la vente';price='hors total pour le moment'}
+    if(r.mode==='repair'&&r.repairPlan==='sell'){decision='Vendre en l’état, panne à signaler';price=euro(amount(x))}
+    lines.push('• '+x.name+' — '+decision+' ; '+price+' ; état : '+(statusNames[r.status]||'À vérifier')+(r.fault?' ; panne/problème : '+r.fault:showFaultText(r)?' ; panne/problème à préciser':'')+(r.comment?' ; précision : '+r.comment:''));
+  }
+  lines.push('','Après une semaine sans vente : discuter du nettoyage, des nouveaux essais/photos et d’une rémunération supplémentaire adaptée à la valeur et au travail. Rien de fixé à ce stade.');
+  document.getElementById('response').value=lines.join('\n');
+}
+function showFaultText(r){return ['issues','broken'].includes(r.status)||r.mode==='repair'||r.mode==='parts'}
+
+async function loadValidation(){
+  try{
+    const response=await fetch('/api/validation',{cache:'no-store'});
+    if(!response.ok)throw Error('lecture impossible');
+    const saved=await response.json();
+    if(!saved.savedAt)return;
+    document.getElementById('shared-status').textContent=`Dernière réponse validée le ${new Date(saved.savedAt).toLocaleString('fr-FR')}. Elle est consultable ici, même sur un autre appareil.`;
+    document.getElementById('shared-response').textContent=saved.summary||'';
+  }catch{document.getElementById('shared-status').textContent='Validation partagée momentanément indisponible. Tes choix restent sur cet appareil.'}
+}
+document.getElementById('submit').onclick=async()=>{
+  const button=document.getElementById('submit'),status=document.getElementById('submitstatus');
+  button.disabled=true;status.textContent='Enregistrement en cours…';
+  try{
+    const editToken=new URLSearchParams(location.search).get('edition')||'';
+    const response=await fetch('/api/validation',{method:'POST',headers:{'Content-Type':'application/json','X-Edition-Token':editToken},body:JSON.stringify({rows:state.rows,summary:document.getElementById('response').value})});
+    if(!response.ok)throw Error('enregistrement impossible');
+    status.textContent='✓ Réponses validées et enregistrées sur le site.';
+    await loadValidation();
+  }catch{status.textContent='Impossible de valider pour le moment. Ouvre le lien de contribution complet ; tes choix restent sauvegardés sur cet appareil.'}
+  finally{button.disabled=false}
+};
+document.getElementById('reset').onclick=()=>{if(confirm('Réinitialiser tous les choix, états et prix ?')){state=defaults();save();create()}};create();
+loadValidation();
+</script></body></html>
