@@ -2,7 +2,9 @@ import { env } from "cloudflare:workers";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
+  if (env.EDIT_TOKEN && request.headers.get("X-Edition-Token") !== env.EDIT_TOKEN)
+    return Response.json({ error: "Lien de consultation invalide" }, { status: 403 });
   const saved = await env.DB!.prepare("SELECT summary, saved_at FROM validations WHERE id = 1").first<{ summary: string; saved_at: string }>();
   return Response.json(saved ? { summary: saved.summary, savedAt: saved.saved_at } : { summary: "", savedAt: null }, { headers: { "Cache-Control": "no-store" } });
 }
